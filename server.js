@@ -4,7 +4,7 @@ const cors = require('cors')
 const { fail } = require('./utils/validation')
 
 const app = express()
-const origins = (process.env.FRONTEND_ORIGIN || 'http://localhost:5173').split(',').map(origin => origin.trim())
+const origins = (process.env.FRONTEND_ORIGIN || 'http://localhost:5173,http://127.0.0.1:5173,https://capable-cranachan-673a1a.netlify.app').split(',').map(origin => origin.trim())
 app.disable('x-powered-by')
 app.use(cors({
   origin(origin, callback) {
@@ -13,7 +13,7 @@ app.use(cors({
   },
 }))
 app.use(express.json({ limit: '26mb' }))
-app.get('/api/health', (_request, response) => response.json({ status: 'ok' }))
+app.get(['/', '/api/health'], (_request, response) => response.json({ status: 'ok' }))
 app.use('/api/products', require('./routes/product.routes'))
 app.use('/api/pricing', require('./routes/pricing.routes'))
 app.use('/api/configurations', require('./routes/configuration.routes'))

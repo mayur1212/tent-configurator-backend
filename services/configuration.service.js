@@ -1,7 +1,7 @@
 const { readFile, writeFile, rename, unlink } = require('node:fs/promises')
 const { randomUUID } = require('node:crypto')
 const { resolve } = require('node:path')
-const { fail } = require('../utils/validation')
+const { makeRecord } = require('./configuration.record')
 
 const file = process.env.CONFIG_STORAGE_PATH
   ? resolve(process.env.CONFIG_STORAGE_PATH)
@@ -24,19 +24,7 @@ function save(selection, price, pdfReference) {
     const records = await read()
     const { configuration } = selection
     const existing = records.find(item => item.draftId === configuration.id)
-    if (existing && JSON.stringify(existing.configuration) !== JSON.stringify(configuration)) {
-      fail(409, 'This draft ID already belongs to a different configuration.')
-    }
-    const id = existing?.id ?? randomUUID()
-    if (pdfReference !== undefined && (!existing || pdfReference !== `tent-${id}.pdf`)) {
-      fail(400, 'The PDF filename must match the saved configuration ID.')
-    }
-    const now = new Date().toISOString()
-    const record = {
-      id, draftId: configuration.id, configuration,
-      variantId: selection.variant.id, sideWallId: selection.sideWalls.id, halfWallId: selection.halfWalls.id,
-      price, createdAt: existing?.createdAt ?? now, updatedAt: now,
-    }
+    const record = makeRecord(selection, price, pdfReference, existing?.id ?? randomUUID(), existing)
     if (existing) records[records.indexOf(existing)] = record
     else records.push(record)
     const temporary = `${file}.${randomUUID()}.tmp`
@@ -56,4 +44,9 @@ async function find(id) {
   return (await read()).find(record => record.id === id)
 }
 
-module.exports = { save, find }
+let storage = { save, find }
+module.exports = {
+  setStorage(adapter) { storage = adapter },
+  save(...args) { return storage.save(...args) },
+  find(id) { return storage.find(id) },
+}
