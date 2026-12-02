@@ -1,0 +1,24 @@
+[
+  {
+    "id": "canopy-tent",
+    "name": "10X10 Logo Canopy Tent",
+    "sizeId": "10",
+    "variants": [
+      { "id": "frame", "label": "Canopy with Frame", "merchandiseId": "mock-1000-frame" },
+      { "id": "none", "label": "Canopy Only (No Frame)", "merchandiseId": "mock-1000-cover" },
+      { "id": "light", "label": "Canopy with Light Up Frame", "merchandiseId": "mock-1000-led" }
+    ],
+    "sideWalls": [
+      { "id": "none", "count": 0, "print": "none", "sides": [] },
+      { "id": "back-single", "count": 1, "print": "single", "sides": [2] },
+      { "id": "three-single", "count": 3, "print": "single", "sides": [1, 2, 3] },
+      { "id": "back-double", "count": 1, "print": "double", "sides": [2] },
+      { "id": "three-double", "count": 3, "print": "double", "sides": [1, 2, 3] }
+    ],
+    "halfWalls": [
+      { "id": "none", "count": 0, "print": "none", "sides": [] },
+      { "id": "single", "count": 2, "print": "single", "sides": [1, 3] },
+      { "id": "double", "count": 2, "print": "double", "sides": [1, 3] }
+    ]
+  }
+]

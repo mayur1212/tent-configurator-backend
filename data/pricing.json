@@ -1,0 +1,11 @@
+{
+  "mock": true,
+  "currency": "INR",
+  "unit": "paise",
+  "base": { "frame": 8020000, "none": 5000000, "light": 9500000 },
+  "sideWalls": { "1": 990000, "3": 2490000 },
+  "halfWalls": { "2": 890000 },
+  "printPerWall": { "single": 0, "double": 360000 },
+  "printPerHalfWall": { "single": 0, "double": 245000 },
+  "customization": { "text": 120000, "image": 230000, "customColor": 20000 }
+}
